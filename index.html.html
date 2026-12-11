@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGITAL CHICK | Web Development & Digital Marketing Agency</title>
+  <meta name="description" content="Digital Chick is a luxury Web Development and Digital Marketing Agency founded and directed by Sidra Tul Muntaha (Age 17)." />
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Editorial Headings), Great Vibes (Script Emblem) & Plus Jakarta Sans (Modern Agency UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#291C0E',
+            mocha: '#6E473B',
+            taupe: '#A78D78',
+            sand: '#BEB5A9',
+            cream: '#E1D4C2',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+          boxShadow: {
+            editorial: '0 22px 55px -15px rgba(41, 28, 14, 0.16)',
+            'editorial-lg': '0 32px 80px -18px rgba(41, 28, 14, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       STRICT EARTH-TONED LUXURY PALETTE TOKENS
+       #291C0E (Deep Espresso) | #6E473B (Rich Mocha) | #A78D78 (Warm Taupe)
+       #BEB5A9 (Soft Sand)     | #E1D4C2 (Warm Cream) + #FFFFFF Logo Badge
+       ========================================================================== */
+    :root {
+      --espresso: #291C0E;
+      --mocha: #6E473B;
+      --taupe: #A78D78;
+      --sand: #BEB5A9;
+      --cream: #E1D4C2;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--cream);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Paper Grain Texture */
+    .paper-grain {
+      background-image: radial-gradient(rgba(41, 28, 14, 0.055) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--cream);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--mocha);
+      border: 2px solid var(--cream);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--espresso);
+    }
+
+    /* Crisp Pure White (#FFFFFF) Circular Badge for Digital Chick Logo */
+    .dc-logo-badge {
+      background-color: #FFFFFF;
+      border: 1.5px solid #A78D78;
+      box-shadow:
+        0 14px 34px -10px rgba(41, 28, 14, 0.20),
+        0 0 0 4px rgba(255, 255, 255, 0.78);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+    .dc-logo-badge:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 20px 44px -12px rgba(41, 28, 14, 0.28),
+        0 0 0 5px rgba(255, 255, 255, 0.95);
+    }
+
+    /* 2.2s Brand Intro Splash Screen */
+    #agency-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #3A2714 0%, #291C0E 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+    #agency-splash.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes floatEmblem {
+      0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+      35% { opacity: 1; transform: translateY(-4px) scale(1); }
+      70% { opacity: 1; transform: translateY(2px) scale(1); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .splash-emblem {
+      animation: floatEmblem 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating WhatsApp Pulse */
+    @keyframes waPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.4); opacity: 0; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .wa-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #6E473B;
+      z-index: -1;
+      animation: waPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #agency-splash { display: none !important; }
+      .reveal-up { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso selection:bg-mocha selection:text-cream">
+
+  <!-- ========================================================================
+       1. OPENING BRAND INTRO SPLASH (2.2s, click to skip)
+       ======================================================================== -->
+  <div id="agency-splash" role="dialog" aria-label="Digital Chick Agency Welcome">
+    <div class="relative flex flex-col items-center text-center px-6 splash-emblem">
+      <!-- Ambient Warm Glow -->
+      <div class="absolute -inset-12 rounded-full bg-taupe/20 blur-3xl pointer-events-none"></div>
+
+      <!-- Crisp Pure White (#FFFFFF) Circular Logo Badge -->
+      <div class="dc-logo-badge relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 flex items-center justify-center mb-6">
+        <div class="dc-logo-slot w-full h-full flex items-center justify-center" aria-label="Digital Chick Logo"></div>
+      </div>
+
+      <div class="text-xs font-bold uppercase tracking-[0.34em] text-sand">
+        Digital Chick &bull; Creative &amp; Growth Agency
+      </div>
+      <div class="font-serif italic text-xl sm:text-2xl text-cream/95 mt-1.5">
+        Directed by Sidra Tul Muntaha
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. STICKY GLASSMORPHIC AGENCY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-xl border-b border-taupe/45">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Left: White-Backed Digital Chick Logo + Agency Title -->
+      <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="dc-logo-badge w-12 h-12 sm:w-13 sm:h-13 rounded-full flex items-center justify-center p-0.5 shrink-0" aria-label="Digital Chick Emblem">
+          <div class="dc-logo-slot w-full h-full flex items-center justify-center"></div>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso block group-hover:text-mocha transition-colors">
+            DIGITAL CHICK
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-mocha block">
+            Web &amp; Digital Marketing Agency
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Agency Navigation">
+        <a href="#home" data-nav="home" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-espresso/85 hover:text-espresso hover:bg-sand/55 transition-colors">Home</a>
+        <a href="#about" data-nav="about" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-espresso/85 hover:text-espresso hover:bg-sand/55 transition-colors">About Agency</a>
+        <a href="#services" data-nav="services" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-espresso/85 hover:text-espresso hover:bg-sand/55 transition-colors">Services</a>
+        <a href="#process" data-nav="process" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-espresso/85 hover:text-espresso hover:bg-sand/55 transition-colors">Our Process</a>
+        <a href="#leadership" data-nav="leadership" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-espresso/85 hover:text-espresso hover:bg-sand/55 transition-colors">Leadership</a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-espresso/85 hover:text-espresso hover:bg-sand/55 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right CTA + Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="https://wa.me/923112475889?text=Hello%20Digital%20Chick!%20I%20would%20like%20to%20book%20a%20free%20consultation."
+           target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso hover:bg-mocha text-cream text-xs font-bold uppercase tracking-wider shadow-md transition-all duration-200 hover:-translate-y-0.5">
+          <span>Book Free Consultation</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu"
+          class="lg:hidden p-2.5 rounded-xl bg-white/85 border border-taupe text-espresso hover:bg-sand/60 transition-colors">
+          <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-cream border-t border-taupe/45 px-5 pt-3 pb-6 space-y-1.5">
+      <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand/60">Home</a>
+      <a href="#about" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand/60">About Agency</a>
+      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand/60">Services</a>
+      <a href="#process" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand/60">Our Process</a>
+      <a href="#leadership" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand/60">Leadership</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-espresso hover:bg-sand/60">Contact</a>
+      <div class="pt-2">
+        <a href="https://wa.me/923112475889?text=Hello%20Digital%20Chick!%20I%20would%20like%20to%20book%20a%20free%20consultation."
+           target="_blank" rel="noopener noreferrer"
+           class="block text-center py-3.5 rounded-xl bg-espresso text-cream font-bold text-xs uppercase tracking-widest">
+          Book Free Consultation (0311-2475889)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         3. EDITORIAL HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="relative py-16 sm:py-24 lg:py-28 paper-grain overflow-hidden border-b border-taupe/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Agency Value Proposition -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 border border-taupe shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-mocha"></span>
+              <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-espresso">
+                DIGITAL CHICK &bull; WEB DEVELOPMENT &amp; DIGITAL MARKETING AGENCY
+              </span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.2rem] font-bold text-espresso leading-[1.06] tracking-tight">
+              Building Iconic Brands &amp; <span class="italic text-mocha">High-Converting Digital Experiences.</span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-espresso/85 leading-relaxed max-w-2xl font-medium">
+              A full-service web engineering and digital marketing agency founded and directed by <strong class="text-espresso font-bold">Sidra Tul Muntaha (Age 17)</strong> — crafting bespoke websites, brand identities, and data-driven growth campaigns.
+            </p>
+
+            <!-- Dual Primary & Secondary CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+              <a href="#contact"
+                 class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-espresso hover:bg-mocha text-cream font-bold text-xs sm:text-sm uppercase tracking-wider shadow-editorial transition-all duration-300 hover:-translate-y-0.5">
+                <span>Start Your Project</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <a href="#services"
+                 class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-white hover:bg-sand/60 text-espresso border border-taupe font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300">
+                <span>Explore Agency Services</span>
+              </a>
+            </div>
+
+            <!-- 4 Core Disciplines Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-taupe/50">
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-sand">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-mocha">01 &bull; Build</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso mt-0.5">Web Architecture</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-sand">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-mocha">02 &bull; Scale</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso mt-0.5">Performance Ads</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-sand">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-mocha">03 &bull; Craft</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso mt-0.5">Brand Identity</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/80 border border-sand">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-mocha">04 &bull; Convert</div>
+                <div class="font-bold text-xs sm:text-sm text-espresso mt-0.5">UI/UX Systems</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Card: Agency Spotlight with Large White-Backed Circular Logo -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white border border-taupe p-7 sm:p-9 shadow-editorial-lg relative overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-espresso via-mocha to-taupe"></div>
+
+              <div class="flex flex-col items-center text-center space-y-5 pt-2">
+                <span class="px-4 py-1.5 rounded-full bg-cream border border-taupe text-[11px] font-bold uppercase tracking-[0.18em] text-mocha">
+                  Sidra Tul Muntaha &bull; Agency Director, Age 17
+                </span>
+
+                <!-- Large Crisp White-Backed Digital Chick Circular Logo -->
+                <div class="dc-logo-badge w-40 h-40 sm:w-44 sm:h-44 rounded-full p-1.5 flex items-center justify-center">
+                  <div class="dc-logo-slot w-full h-full flex items-center justify-center" aria-label="Digital Chick Circular Logo"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <h2 class="font-serif text-3xl font-bold text-espresso">Digital Chick</h2>
+                  <p class="text-xs font-bold uppercase tracking-[0.2em] text-mocha">
+                    Boutique Digital &amp; Web Studio
+                  </p>
+                </div>
+
+                <!-- 4 Core Disciplines Pills -->
+                <div class="w-full grid grid-cols-2 gap-2 text-left pt-1">
+                  <div class="px-3 py-2 rounded-xl bg-cream/75 border border-sand text-[11px] font-bold text-espresso">
+                    &bull; Custom Web Architecture
+                  </div>
+                  <div class="px-3 py-2 rounded-xl bg-cream/75 border border-sand text-[11px] font-bold text-espresso">
+                    &bull; Performance Marketing
+                  </div>
+                  <div class="px-3 py-2 rounded-xl bg-cream/75 border border-sand text-[11px] font-bold text-espresso">
+                    &bull; Brand Identity
+                  </div>
+                  <div class="px-3 py-2 rounded-xl bg-cream/75 border border-sand text-[11px] font-bold text-espresso">
+                    &bull; UI/UX Engineering
+                  </div>
+                </div>
+
+                <!-- Direct WhatsApp & Email Quick Links -->
+                <div class="w-full pt-4 border-t border-sand flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                  <a href="https://wa.me/923112475889?text=Hello%20Digital%20Chick!"
+                     target="_blank" rel="noopener noreferrer"
+                     class="font-bold text-espresso hover:text-mocha transition-colors">
+                    WhatsApp: 0311-2475889
+                  </a>
+                  <a href="mailto:sidratulmuntahaaminuddin@gmail.com"
+                     class="font-bold text-mocha hover:text-espresso underline underline-offset-4 truncate max-w-[220px]">
+                    sidratulmuntahaaminuddin@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ABOUT DIGITAL CHICK & EXECUTIVE LEADERSHIP SECTION
+         ====================================================================== -->
+    <section id="about" class="py-20 lg:py-28 bg-sand/30 border-b border-taupe/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Left: Agency Mission & Philosophy -->
+          <div class="lg:col-span-6 space-y-6 reveal-up">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-8 h-[2px] bg-mocha"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.24em] text-mocha">About Digital Chick</span>
+            </div>
+
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso leading-tight">
+              A Modern Digital Powerhouse Built on Editorial Aesthetics &amp; Growth.
+            </h2>
+
+            <p class="text-base text-espresso/85 leading-relaxed">
+              <strong>Digital Chick</strong> was established with a singular vision: to bridge the gap between luxury visual storytelling and high-converting digital marketing. Many businesses settle for either a static website that fails to generate leads or ad campaigns that lack brand authority. We unite both disciplines under one roof.
+            </p>
+
+            <p class="text-base text-espresso/85 leading-relaxed">
+              From responsive corporate websites and interactive user journeys to full-funnel social media management, SEO, and paid media acquisition, <strong>Digital Chick</strong> equips modern brands with the digital infrastructure needed to stand out and scale sustainably.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-5 rounded-2xl bg-white border border-taupe/60 shadow-sm">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Bespoke Craft</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Design-Led Engineering</h3>
+                <p class="text-xs text-espresso/80 mt-1.5 leading-relaxed">
+                  Clean, fast, mobile-first web architecture tailored to reflect your brand’s highest standard.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white border border-taupe/60 shadow-sm">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Measurable ROI</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Data-Backed Marketing</h3>
+                <p class="text-xs text-espresso/80 mt-1.5 leading-relaxed">
+                  Strategic content, search visibility, and targeted ad funnels engineered to convert attention into revenue.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Executive Director Spotlight Card (Sidra Tul Muntaha, Age 17) -->
+          <div id="leadership" class="lg:col-span-6 reveal-up">
+            <div class="rounded-3xl bg-espresso text-cream p-8 sm:p-10 shadow-editorial-lg border border-taupe/40 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-taupe/30 pb-6">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-mocha text-cream text-[10px] font-bold uppercase tracking-[0.22em] mb-2">
+                    Executive Leadership
+                  </span>
+                  <h3 class="font-serif text-3xl sm:text-4xl font-bold text-cream">Sidra Tul Muntaha</h3>
+                  <p class="text-xs sm:text-sm font-semibold text-sand mt-1">
+                    Age 17 &bull; Founder &amp; Agency Director &bull; Web Developer &amp; Digital Marketer
+                  </p>
+                </div>
+
+                <!-- White-Backed Digital Chick Logo Emblem -->
+                <div class="dc-logo-badge w-20 h-20 rounded-full p-0.5 flex items-center justify-center shrink-0">
+                  <div class="dc-logo-slot w-full h-full flex items-center justify-center" aria-label="Digital Chick Logo"></div>
+                </div>
+              </div>
+
+              <p class="text-sm text-cream/85 leading-relaxed">
+                As Founder and Agency Director of <strong>Digital Chick</strong>, <strong>Sidra Tul Muntaha</strong> leads both creative web architecture and digital growth strategy—bringing next-generation digital fluency, sharp design sensibility, and hands-on execution to every client engagement.
+              </p>
+
+              <!-- Core Leadership Pillars -->
+              <div class="space-y-3">
+                <div class="p-4 rounded-2xl bg-mocha/35 border border-taupe/30">
+                  <h4 class="font-bold text-cream text-sm">01. Direct Creative &amp; Technical Direction</h4>
+                  <p class="text-xs text-cream/80 mt-1 leading-relaxed">
+                    Every website layout, brand system, and marketing funnel is personally architected and reviewed by Sidra Tul Muntaha.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-mocha/35 border border-taupe/30">
+                  <h4 class="font-bold text-cream text-sm">02. Full-Stack Web &amp; Growth Synergy</h4>
+                  <p class="text-xs text-cream/80 mt-1 leading-relaxed">
+                    Combining front-end development expertise with audience psychology so your digital presence performs as beautifully as it looks.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-mocha/35 border border-taupe/30">
+                  <h4 class="font-bold text-cream text-sm">03. Transparent, Founder-Led Communication</h4>
+                  <p class="text-xs text-cream/80 mt-1 leading-relaxed">
+                    Direct access via WhatsApp (<strong class="text-cream">0311-2475889</strong>) and Email (<strong class="text-cream">sidratulmuntahaaminuddin@gmail.com</strong>) throughout your project lifecycle.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CORE AGENCY SERVICES (6 COMPREHENSIVE INTERACTIVE CARDS)
+         ====================================================================== -->
+    <section id="services" class="py-20 lg:py-28 bg-cream paper-grain border-b border-taupe/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal-up">
+          <div class="inline-flex items-center gap-2.5 justify-center">
+            <span class="w-8 h-[2px] bg-mocha"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-mocha">What We Do</span>
+            <span class="w-8 h-[2px] bg-mocha"></span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">
+            Core Agency Services
+          </h2>
+          <p class="text-base text-espresso/80 leading-relaxed">
+            Click <strong>Request This Service</strong> on any discipline below to automatically pre-select it in our consultation brief.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Service 01 -->
+          <article class="reveal-up rounded-3xl bg-white p-7 sm:p-8 border border-taupe/70 shadow-sm hover:shadow-editorial transition-all duration-300 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-espresso text-cream flex items-center justify-center font-serif text-lg font-bold">01</span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Web Development</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso">Custom Web Design &amp; Development</h3>
+              <p class="text-sm text-espresso/80 leading-relaxed">
+                Responsive Websites, High-Converting Landing Pages, E-Commerce Storefronts &amp; Interactive Web Apps engineered for speed, security, and visual prestige.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Responsive Websites</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Landing Pages</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">E-Commerce &amp; Web Apps</span>
+              </div>
+            </div>
+            <button type="button" data-service-choice="Custom Web Design & Development"
+              class="w-full py-3.5 px-4 rounded-xl bg-cream hover:bg-espresso text-espresso hover:text-cream border border-taupe font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+              Request This Service &rarr;
+            </button>
+          </article>
+
+          <!-- Service 02 -->
+          <article class="reveal-up rounded-3xl bg-white p-7 sm:p-8 border border-taupe/70 shadow-sm hover:shadow-editorial transition-all duration-300 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-mocha text-cream flex items-center justify-center font-serif text-lg font-bold">02</span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Organic Visibility</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso">Search Engine Optimization (SEO)</h3>
+              <p class="text-sm text-espresso/80 leading-relaxed">
+                Technical SEO, On-Page Optimization, High-Intent Keyword Strategy &amp; Organic Ranking frameworks that position your brand at the top of search results.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Technical SEO</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">On-Page Optimization</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Organic Ranking</span>
+              </div>
+            </div>
+            <button type="button" data-service-choice="Search Engine Optimization (SEO)"
+              class="w-full py-3.5 px-4 rounded-xl bg-cream hover:bg-espresso text-espresso hover:text-cream border border-taupe font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+              Request This Service &rarr;
+            </button>
+          </article>
+
+          <!-- Service 03 -->
+          <article class="reveal-up rounded-3xl bg-white p-7 sm:p-8 border border-taupe/70 shadow-sm hover:shadow-editorial transition-all duration-300 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-espresso text-cream flex items-center justify-center font-serif text-lg font-bold">03</span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Social Growth</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso">Social Media Marketing &amp; Management</h3>
+              <p class="text-sm text-espresso/80 leading-relaxed">
+                Content Strategy, Editorial Brand Storytelling, Audience Growth &amp; Reels/Visual Campaigns tailored to turn followers into loyal brand advocates.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Content Strategy</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Brand Storytelling</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Reels &amp; Campaigns</span>
+              </div>
+            </div>
+            <button type="button" data-service-choice="Social Media Marketing & Management"
+              class="w-full py-3.5 px-4 rounded-xl bg-cream hover:bg-espresso text-espresso hover:text-cream border border-taupe font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+              Request This Service &rarr;
+            </button>
+          </article>
+
+          <!-- Service 04 -->
+          <article class="reveal-up rounded-3xl bg-white p-7 sm:p-8 border border-taupe/70 shadow-sm hover:shadow-editorial transition-all duration-300 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-mocha text-cream flex items-center justify-center font-serif text-lg font-bold">04</span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Paid Acquisition</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso">Performance Ads &amp; Paid Media</h3>
+              <p class="text-sm text-espresso/80 leading-relaxed">
+                Targeted Meta Ads (Instagram &amp; Facebook), Google Ads, Conversion Funnels &amp; ROI-Driven Campaigns engineered for predictable lead generation.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Meta Ads</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Google Ads</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Conversion Funnels</span>
+              </div>
+            </div>
+            <button type="button" data-service-choice="Performance Ads & Paid Media"
+              class="w-full py-3.5 px-4 rounded-xl bg-cream hover:bg-espresso text-espresso hover:text-cream border border-taupe font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+              Request This Service &rarr;
+            </button>
+          </article>
+
+          <!-- Service 05 -->
+          <article class="reveal-up rounded-3xl bg-white p-7 sm:p-8 border border-taupe/70 shadow-sm hover:shadow-editorial transition-all duration-300 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-espresso text-cream flex items-center justify-center font-serif text-lg font-bold">05</span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Brand Systems</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso">Brand Identity &amp; Visual Direction</h3>
+              <p class="text-sm text-espresso/80 leading-relaxed">
+                Logo Refinement, Cohesive Color Architecture, Executive Brand Guidelines &amp; Digital Presence systems that give your business unmistakable authority.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Logo Refinement</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Color Architecture</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Brand Guidelines</span>
+              </div>
+            </div>
+            <button type="button" data-service-choice="Brand Identity & Visual Direction"
+              class="w-full py-3.5 px-4 rounded-xl bg-cream hover:bg-espresso text-espresso hover:text-cream border border-taupe font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+              Request This Service &rarr;
+            </button>
+          </article>
+
+          <!-- Service 06 -->
+          <article class="reveal-up rounded-3xl bg-white p-7 sm:p-8 border border-taupe/70 shadow-sm hover:shadow-editorial transition-all duration-300 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-mocha text-cream flex items-center justify-center font-serif text-lg font-bold">06</span>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-mocha">Conversion UX</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-espresso">UI/UX Design &amp; Conversion Optimization</h3>
+              <p class="text-sm text-espresso/80 leading-relaxed">
+                Strategic Wireframing, Interactive Prototyping, Page Speed Optimization &amp; Frictionless User Journeys that maximize visitor-to-client conversion rates.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Wireframing</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">Interactive Prototyping</span>
+                <span class="px-2.5 py-1 rounded-lg bg-cream text-[11px] font-semibold text-espresso">User Journeys</span>
+              </div>
+            </div>
+            <button type="button" data-service-choice="UI/UX Design & Conversion Optimization"
+              class="w-full py-3.5 px-4 rounded-xl bg-cream hover:bg-espresso text-espresso hover:text-cream border border-taupe font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+              Request This Service &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. OUR 4-STEP AGENCY PROCESS ("HOW DIGITAL CHICK WORKS")
+         ====================================================================== -->
+    <section id="process" class="py-20 lg:py-28 bg-espresso text-cream border-b border-taupe/35 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal-up">
+          <div class="inline-flex items-center gap-2.5 justify-center">
+            <span class="w-8 h-[2px] bg-taupe"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-sand">How Digital Chick Works</span>
+            <span class="w-8 h-[2px] bg-taupe"></span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-cream">
+            Our 4-Step Agency Process
+          </h2>
+          <p class="text-base text-sand leading-relaxed">
+            A disciplined, transparent workflow engineered to take your brand from initial concept to measurable digital scale.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 01 -->
+          <div class="reveal-up rounded-3xl bg-mocha/30 border border-taupe/35 p-7 space-y-4 hover:border-sand transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-4xl font-bold text-sand">01</span>
+              <span class="px-3 py-1 rounded-full bg-espresso/80 border border-taupe/40 text-[10px] font-bold uppercase tracking-widest text-cream">Discovery</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream">Brand Discovery &amp; Audit</h3>
+            <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+              We analyze your market positioning, current website or social footprint, target audience, and growth objectives to uncover high-impact opportunities.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="reveal-up rounded-3xl bg-mocha/30 border border-taupe/35 p-7 space-y-4 hover:border-sand transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-4xl font-bold text-sand">02</span>
+              <span class="px-3 py-1 rounded-full bg-espresso/80 border border-taupe/40 text-[10px] font-bold uppercase tracking-widest text-cream">Blueprint</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream">Strategy &amp; Visual Architecture</h3>
+            <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+              We craft your bespoke UI/UX wireframes, editorial visual direction, and multi-channel marketing roadmap aligned with your brand identity.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="reveal-up rounded-3xl bg-mocha/30 border border-taupe/35 p-7 space-y-4 hover:border-sand transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-4xl font-bold text-sand">03</span>
+              <span class="px-3 py-1 rounded-full bg-espresso/80 border border-taupe/40 text-[10px] font-bold uppercase tracking-widest text-cream">Execution</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream">Agile Engineering &amp; Campaign Setup</h3>
+            <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+              We build responsive, fast-loading web experiences alongside targeted ad creatives, SEO architecture, and social media content engines.
+            </p>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="reveal-up rounded-3xl bg-mocha/30 border border-taupe/35 p-7 space-y-4 hover:border-sand transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-4xl font-bold text-sand">04</span>
+              <span class="px-3 py-1 rounded-full bg-espresso/80 border border-taupe/40 text-[10px] font-bold uppercase tracking-widest text-cream">Growth</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream">Launch, Analytics &amp; Scale</h3>
+            <p class="text-xs sm:text-sm text-cream/80 leading-relaxed">
+              Following rigorous cross-device quality checks, we deploy your digital assets, monitor real-time conversion metrics, and optimize for continuous growth.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. DIRECT AGENCY CONTACT & CONSULTATION SECTION
+         ====================================================================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-cream paper-grain">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 reveal-up">
+          <div class="inline-flex items-center gap-2.5 justify-center">
+            <span class="w-8 h-[2px] bg-mocha"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-mocha">Let’s Build Together</span>
+            <span class="w-8 h-[2px] bg-mocha"></span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso">
+            Start Your Project With Digital Chick
+          </h2>
+          <p class="text-base text-espresso/80 leading-relaxed">
+            Reach out directly via phone, WhatsApp, or email, or submit your project brief below to connect immediately with <strong>Sidra Tul Muntaha</strong>.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Column: Official Agency Contact Cards -->
+          <div class="lg:col-span-5 space-y-5 reveal-up">
+            <!-- Agency Director Card -->
+            <div class="rounded-3xl bg-espresso text-cream p-7 border border-taupe/40 shadow-editorial">
+              <div class="flex items-center gap-4">
+                <div class="dc-logo-badge w-16 h-16 rounded-full p-0.5 flex items-center justify-center shrink-0">
+                  <div class="dc-logo-slot w-full h-full flex items-center justify-center" aria-label="Digital Chick Logo"></div>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-sand block">Agency Director</span>
+                  <h3 class="font-serif text-2xl font-bold text-cream mt-0.5">Sidra Tul Muntaha (Age 17)</h3>
+                  <p class="text-xs text-cream/80 mt-0.5">Web Developer &amp; Digital Marketer</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone & WhatsApp Card -->
+            <div class="rounded-3xl bg-white p-7 border border-taupe/70 shadow-sm space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-espresso text-cream flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-mocha block">Phone &amp; WhatsApp Direct</span>
+                  <a href="tel:+923112475889" class="text-lg font-extrabold text-espresso hover:text-mocha transition-colors block mt-1">
+                    0311-2475889 (+92 311 2475889)
+                  </a>
+                  <a href="https://wa.me/923112475889?text=Hello%20Digital%20Chick!%20I%20would%20like%20to%20inquire%20about%20your%20agency%20services."
+                     target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 text-xs font-bold text-mocha hover:text-espresso underline underline-offset-4 mt-2">
+                    <span>Chat Directly on WhatsApp &rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Official Email Card -->
+            <div class="rounded-3xl bg-white p-7 border border-taupe/70 shadow-sm space-y-4">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-mocha text-cream flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-mocha block">Official Agency Email</span>
+                  <a href="mailto:sidratulmuntahaaminuddin@gmail.com"
+                     class="text-sm sm:text-base font-extrabold text-espresso hover:text-mocha transition-colors block mt-1 break-all">
+                    sidratulmuntahaaminuddin@gmail.com
+                  </a>
+                  <span class="text-xs text-espresso/70 block mt-1">Direct inbox for project proposals &amp; brand inquiries</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Consultation & Project Brief Form -->
+          <div class="lg:col-span-7 reveal-up">
+            <div class="rounded-3xl bg-white p-7 sm:p-10 border border-taupe shadow-editorial-lg">
+              <div class="pb-6 mb-6 border-b border-sand flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-mocha block">Project Brief</span>
+                  <h3 class="font-serif text-3xl font-bold text-espresso mt-0.5">Consultation &amp; Inquiry Form</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cream border border-taupe text-[11px] font-bold uppercase tracking-wider text-espresso">
+                  Direct Dispatch
+                </span>
+              </div>
+
+              <form id="agency-inquiry-form" class="space-y-5" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Your Name *</label>
+                    <input type="text" id="client-name" required placeholder="e.g. Ayesha Khan"
+                      class="w-full px-4 py-3.5 rounded-xl bg-white border border-taupe text-espresso placeholder-taupe focus:border-espresso focus:ring-4 focus:ring-espresso/10 outline-none transition-all" />
+                  </div>
+                  <div>
+                    <label for="brand-name" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Brand / Business Name</label>
+                    <input type="text" id="brand-name" placeholder="e.g. Studio Luxe / Your Brand"
+                      class="w-full px-4 py-3.5 rounded-xl bg-white border border-taupe text-espresso placeholder-taupe focus:border-espresso focus:ring-4 focus:ring-espresso/10 outline-none transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="client-email" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Email Address *</label>
+                    <input type="email" id="client-email" required placeholder="you@brand.com"
+                      class="w-full px-4 py-3.5 rounded-xl bg-white border border-taupe text-espresso placeholder-taupe focus:border-espresso focus:ring-4 focus:ring-espresso/10 outline-none transition-all" />
+                  </div>
+                  <div>
+                    <label for="client-phone" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Phone / WhatsApp *</label>
+                    <input type="tel" id="client-phone" required placeholder="03XX-XXXXXXX"
+                      class="w-full px-4 py-3.5 rounded-xl bg-white border border-taupe text-espresso placeholder-taupe focus:border-espresso focus:ring-4 focus:ring-espresso/10 outline-none transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="service-required" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Service Required *</label>
+                    <select id="service-required"
+                      class="w-full px-4 py-3.5 rounded-xl bg-white border border-taupe text-espresso font-medium focus:border-espresso focus:ring-4 focus:ring-espresso/10 outline-none transition-all">
+                      <option value="Custom Web Design & Development">Custom Web Design &amp; Development</option>
+                      <option value="Search Engine Optimization (SEO)">Search Engine Optimization (SEO)</option>
+                      <option value="Social Media Marketing & Management">Social Media Marketing &amp; Management</option>
+                      <option value="Performance Ads & Paid Media">Performance Ads &amp; Paid Media</option>
+                      <option value="Brand Identity & Visual Direction">Brand Identity &amp; Visual Direction</option>
+                      <option value="UI/UX Design & Conversion Optimization">UI/UX Design &amp; Conversion Optimization</option>
+                      <option value="Complete Web + Digital Marketing Package">Complete Web + Digital Marketing Package</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="budget-timeline" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Budget / Timeline</label>
+                    <input type="text" id="budget-timeline" placeholder="e.g. Launch in 2 weeks / Flexible"
+                      class="w-full px-4 py-3.5 rounded-xl bg-white border border-taupe text-espresso placeholder-taupe focus:border-espresso focus:ring-4 focus:ring-espresso/10 outline-none transition-all" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="project-goals" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2">Project Goals &amp; Details *</label>
+                  <textarea id="project-goals" rows="4" required placeholder="Tell us about your website vision, marketing goals, or target audience..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-white border border-taupe text-espresso placeholder-taupe focus:border-espresso focus:ring-4 focus:ring-espresso/10 outline-none transition-all resize-y"></textarea>
+                </div>
+
+                <!-- Inline Validation / Dispatch Feedback Box -->
+                <div id="form-status-box" class="hidden rounded-2xl p-4 text-xs sm:text-sm font-medium"></div>
+
+                <!-- Two Functional Dispatch Buttons -->
+                <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
+                  <button type="submit" id="btn-dispatch-email"
+                    class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-espresso hover:bg-mocha text-cream font-bold text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                    </svg>
+                    <span>Send Inquiry via Email</span>
+                  </button>
+
+                  <button type="button" id="btn-dispatch-whatsapp"
+                    class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-mocha hover:bg-espresso text-cream font-bold text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>Send Inquiry via WhatsApp</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. LUXURY DEEP ESPRESSO (#291C0E) FOOTER
+       ======================================================================== -->
+  <footer class="bg-espresso text-cream border-t border-taupe/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-taupe/25">
+        <!-- Brand Column with White-Backed Circular Logo -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex items-center gap-4">
+            <div class="dc-logo-badge w-16 h-16 rounded-full p-0.5 flex items-center justify-center shrink-0">
+              <div class="dc-logo-slot w-full h-full flex items-center justify-center" aria-label="Digital Chick Logo"></div>
+            </div>
+            <div>
+              <span class="font-serif text-2xl sm:text-3xl font-bold text-cream block">DIGITAL CHICK</span>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-sand block">Web Development &amp; Digital Marketing</span>
+            </div>
+          </div>
+          <p class="text-sm text-sand leading-relaxed max-w-md">
+            Building iconic brands and high-converting digital experiences. Founded and directed by <strong class="text-cream">Sidra Tul Muntaha (Age 17)</strong>.
+          </p>
+          <button type="button" id="replay-intro-btn"
+            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cream hover:text-sand transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span>Replay Brand Intro</span>
+          </button>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-3 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.22em] text-sand">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-cream/85">
+            <li><a href="#home" class="hover:text-sand transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-sand transition-colors">About Agency</a></li>
+            <li><a href="#services" class="hover:text-sand transition-colors">Services</a></li>
+            <li><a href="#process" class="hover:text-sand transition-colors">Our Process</a></li>
+            <li><a href="#leadership" class="hover:text-sand transition-colors">Leadership</a></li>
+            <li><a href="#contact" class="hover:text-sand transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact Summary -->
+        <div class="lg:col-span-4 space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.22em] text-sand">Direct Agency Desk</h4>
+          <ul class="space-y-3 text-sm text-cream/85">
+            <li>
+              <span class="text-[11px] uppercase tracking-wider text-sand block">Agency Director</span>
+              <span class="font-bold text-cream">Sidra Tul Muntaha (Age 17)</span>
+            </li>
+            <li>
+              <span class="text-[11px] uppercase tracking-wider text-sand block">Phone &amp; WhatsApp</span>
+              <a href="tel:+923112475889" class="font-bold text-cream hover:text-sand transition-colors">0311-2475889 (+92 311 2475889)</a>
+            </li>
+            <li>
+              <span class="text-[11px] uppercase tracking-wider text-sand block">Official Email</span>
+              <a href="mailto:sidratulmuntahaaminuddin@gmail.com" class="font-bold text-cream hover:text-sand transition-colors break-all">
+                sidratulmuntahaaminuddin@gmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand">
+        <p>&copy; <span id="footer-year"></span> Digital Chick Agency. All Rights Reserved.</p>
+        <p>Directed by Sidra Tul Muntaha &bull; Web Development &amp; Digital Marketing</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       9. FLOATING WHATSAPP BUTTON (BOTTOM-RIGHT)
+       ======================================================================== -->
+  <a href="https://wa.me/923112475889?text=Hello%20Digital%20Chick!%20I%20would%20like%20to%20discuss%20a%20project."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Chat with Digital Chick on WhatsApp"
+     class="fixed bottom-6 right-6 z-40 group flex items-center gap-3">
+    <span class="hidden sm:inline-block px-4 py-2 rounded-full bg-espresso text-cream text-xs font-bold tracking-wider border border-taupe shadow-xl opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-200 pointer-events-none">
+      WhatsApp: 0311-2475889
+    </span>
+    <span class="relative wa-ring w-14 h-14 rounded-full bg-espresso hover:bg-mocha text-cream border-2 border-sand flex items-center justify-center shadow-editorial-lg transition-transform duration-200 group-hover:scale-105">
+      <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- ========================================================================
+       INTERACTIVE AGENCY CONTROLLER SCRIPT & CIRCULAR LOGO EMBED
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Embed the Digital CHICK Circular Badge logo vector cleanly across all 6 slots
+      // Matches the uploaded circular brown ring + cursive "Digital" + distressed bold "CHICK" badge
+      const logoSlots = document.querySelectorAll('.dc-logo-slot');
+      logoSlots.forEach((slot, idx) => {
+        const uid = 'dc-distress-' + idx;
+        slot.innerHTML = `
+          <svg viewBox="0 0 400 400" class="w-full h-full block" role="img" aria-label="Digital CHICK Circular Badge">
+            <defs>
+              <filter id="${uid}" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="14" result="noise"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 9 -5.6" in="noise" result="specks"/>
+                <feComposite in="SourceGraphic" in2="specks" operator="out"/>
+              </filter>
+            </defs>
+            <!-- Pure White Circular Base -->
+            <circle cx="200" cy="200" r="196" fill="#FFFFFF"/>
+            <!-- Outer Deep Espresso / Rich Brown Ring matching uploaded badge -->
+            <circle cx="200" cy="200" r="186" fill="none" stroke="#4F2103" stroke-width="8.5"/>
+            <!-- Flowing Calligraphic "Digital" Script -->
+            <text x="200" y="206"
+                  text-anchor="middle"
+                  fill="#4F2103"
+                  font-family="'Great Vibes', cursive"
+                  font-size="136"
+                  font-weight="400"
+                  letter-spacing="1"
+                  transform="rotate(-5 200 185)">Digital</text>
+            <!-- Bold Distressed Block "CHICK" Wordmark -->
+            <text x="200" y="316"
+                  text-anchor="middle"
+                  fill="#5A2806"
+                  filter="url(#${uid})"
+                  font-family="'Plus Jakarta Sans', 'Arial Black', Impact, sans-serif"
+                  font-size="82"
+                  font-weight="900"
+                  letter-spacing="3">CHICK</text>
+          </svg>
+        `;
+      });
+
+      // Set current year in footer
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 1. 2.2-Second Opening Brand Intro Splash Controller
+      const splash = document.getElementById('agency-splash');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let splashTimer = null;
+
+      function dismissSplash() {
+        if (!splash) return;
+        splash.classList.add('is-dismissed');
+      }
+
+      function startSplash() {
+        if (!splash) return;
+        splash.classList.remove('is-dismissed');
+        if (splashTimer) clearTimeout(splashTimer);
+        splashTimer = setTimeout(dismissSplash, prefersReducedMotion ? 300 : 2200);
+      }
+
+      if (splash) {
+        startSplash();
+        splash.addEventListener('click', dismissSplash);
+      }
+
+      const replayBtn = document.getElementById('replay-intro-btn');
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          startSplash();
+        });
+      }
+
+      // 2. Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+
+      function toggleMobileDrawer(forceClose = false) {
+        const isHidden = mobileDrawer.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isHidden;
+        mobileDrawer.classList.toggle('hidden', !shouldOpen);
+        iconOpen.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileDrawer());
+      }
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileDrawer(true));
+      });
+
+      // 3. Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 4. "Request This Service" Pre-Select & Smooth Scroll to Consultation Form
+      const serviceSelect = document.getElementById('service-required');
+      const contactSection = document.getElementById('contact');
+      const clientNameInput = document.getElementById('client-name');
+
+      document.querySelectorAll('[data-service-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosenService = btn.getAttribute('data-service-choice');
+          if (serviceSelect && chosenService) {
+            serviceSelect.value = chosenService;
+          }
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          }
+          setTimeout(() => {
+            if (clientNameInput) clientNameInput.focus();
+          }, 450);
+        });
+      });
+
+      // 5. Dual-Channel Consultation & Inquiry Form Dispatch (Email & WhatsApp)
+      const inquiryForm = document.getElementById('agency-inquiry-form');
+      const statusBox = document.getElementById('form-status-box');
+      const whatsappBtn = document.getElementById('btn-dispatch-whatsapp');
+
+      const AGENCY_EMAIL = 'sidratulmuntahaaminuddin@gmail.com';
+      const AGENCY_WHATSAPP = '923112475889';
+
+      function collectFormData() {
+        const name = document.getElementById('client-name').value.trim();
+        const brand = document.getElementById('brand-name').value.trim();
+        const email = document.getElementById('client-email').value.trim();
+        const phone = document.getElementById('client-phone').value.trim();
+        const service = document.getElementById('service-required').value;
+        const timeline = document.getElementById('budget-timeline').value.trim();
+        const goals = document.getElementById('project-goals').value.trim();
+
+        if (!name || !email || !phone || !goals) {
+          statusBox.className = 'rounded-2xl p-4 text-xs sm:text-sm font-semibold bg-mocha/15 border border-mocha text-espresso';
+          statusBox.textContent = 'Please fill in Your Name, Email Address, Phone/WhatsApp, and Project Goals before sending.';
+          statusBox.classList.remove('hidden');
+          return null;
+        }
+
+        return { name, brand, email, phone, service, timeline, goals };
+      }
+
+      function buildInquiryMessage(data) {
+        return [
+          'New Project Inquiry — DIGITAL CHICK Agency',
+          '--------------------------------------------',
+          `Client Name: ${data.name}`,
+          data.brand ? `Brand / Business: ${data.brand}` : null,
+          `Email: ${data.email}`,
+          `Phone / WhatsApp: ${data.phone}`,
+          `Service Required: ${data.service}`,
+          data.timeline ? `Budget / Timeline: ${data.timeline}` : null,
+          `Project Goals: ${data.goals}`,
+        ]
+          .filter(Boolean)
+          .join('\n');
+      }
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = collectFormData();
+          if (!data) return;
+
+          const body = buildInquiryMessage(data);
+          const subject = encodeURIComponent(`Digital Chick Project Inquiry: ${data.service} — ${data.name}`);
+          const mailtoHref = `mailto:${AGENCY_EMAIL}?subject=${subject}&body=${encodeURIComponent(body)}`;
+
+          statusBox.className = 'rounded-2xl p-4 text-xs sm:text-sm font-semibold bg-cream border border-taupe text-espresso';
+          statusBox.innerHTML = `Opening your email client addressed to <span class="underline">${AGENCY_EMAIL}</span> with your formatted project brief.`;
+          statusBox.classList.remove('hidden');
+
+          window.location.href = mailtoHref;
+        });
+      }
+
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', () => {
+          const data = collectFormData();
+          if (!data) return;
+
+          const body = buildInquiryMessage(data);
+          const waHref = `https://wa.me/${AGENCY_WHATSAPP}?text=${encodeURIComponent(body)}`;
+
+          statusBox.className = 'rounded-2xl p-4 text-xs sm:text-sm font-semibold bg-cream border border-taupe text-espresso';
+          statusBox.innerHTML = `Opening WhatsApp chat with <strong>Digital Chick (0311-2475889)</strong> with your project brief ready to send.`;
+          statusBox.classList.remove('hidden');
+
+          window.open(waHref, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
